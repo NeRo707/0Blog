@@ -51,9 +51,10 @@ export const ChatBubble = () => {
         aria-label="chat"
         sx={{
           position: 'fixed',
-          bottom: 24,
-          left: 24,
+          bottom: { xs: 16, sm: 24 },
+          left: { xs: 16, sm: 24 },
           zIndex: 1000,
+          boxShadow: 3,
         }}
         onClick={handleToggle}
       >
@@ -69,21 +70,33 @@ export const ChatBubble = () => {
         onClose={handleClose}
         sx={{
           '& .MuiDrawer-paper': {
-            width: { xs: '100%', sm: 400 },
-            height: '100vh',
+            width: { xs: '100vw', sm: 400 },
+            maxWidth: '100vw',
+            height: '100dvh',
+            borderRadius: { xs: 0, sm: '0 8px 8px 0' },
+            display: 'flex',
+            flexDirection: 'column',
+            minHeight: 0,
+            p: 0,
           },
         }}
       >
-        <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
+        <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column', minHeight: 0, p: 0 }}>
           {/* Header */}
           <Paper
             elevation={2}
             sx={{
-              p: 2,
+              p: { xs: 1, sm: 2 },
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               borderRadius: 0,
+              minHeight: { xs: 48, sm: 64 },
+              flexShrink: 0,
+              position: 'sticky',
+              top: 0,
+              zIndex: 2,
+              bgcolor: 'background.paper',
             }}
           >
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
@@ -92,7 +105,10 @@ export const ChatBubble = () => {
                   <BackIcon />
                 </IconButton>
               )}
-              <Typography variant="h6">
+              <Typography 
+                variant="h6" 
+                sx={{ fontSize: { xs: '1.1rem', sm: '1.25rem' } }}
+              >
                 {selectedConversation ? 'Chat' : 'Messages'}
               </Typography>
             </Box>
@@ -102,7 +118,7 @@ export const ChatBubble = () => {
           </Paper>
 
           {/* Content */}
-          <Box sx={{ flexGrow: 1, overflow: 'hidden' }}>
+          <Box sx={{ flexGrow: 1, minHeight: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column', position: 'relative' }}>
             {selectedConversation ? (
               <ChatWindow conversation={selectedConversation} />
             ) : (

@@ -1,194 +1,52 @@
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router';
-import { AppBar, Toolbar, Button, Box, Container, Menu, MenuItem, IconButton } from '@mui/material';
-import { useAuth } from '../../hooks/useAuth';
-import { useBlogStore } from '../../store/blogStore';
+import { Link } from "react-router";
+
+import { ThemeToggle } from "../ThemeToggle";
+import { Button } from "../ui/button";
 
 export default function Navbar() {
-  const navigate = useNavigate();
-  const { isAuthenticated, user, signout } = useAuth();
-  const { themeMode, toggleTheme } = useBlogStore();
-  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
-
-  const handleMenuOpen = (event: React.MouseEvent<HTMLElement>) => {
-    setAnchorEl(event.currentTarget);
-  };
-
-  const handleMenuClose = () => {
-    setAnchorEl(null);
-  };
-
-  const handleSignOut = async () => {
-    await signout();
-    handleMenuClose();
-    navigate('/');
-  };
-
   return (
-    <AppBar position="sticky" sx={{ 
-      bgcolor: 'primary.main',
-      boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)',
-      width: '100%',
-      overflowX: 'hidden'
-    }}>
-      <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3 } }}>
-        <Toolbar 
-          disableGutters 
-          sx={{ 
-            display: 'flex', 
-            justifyContent: 'space-between',
-            minHeight: { xs: '56px', sm: '64px' },
-            gap: { xs: 1, sm: 2 },
-            flexWrap: 'nowrap'
-          }}
-        >
-          {/* Logo */}
-          <Link to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', flexShrink: 0 }}>
-            <Box sx={{ 
-              fontSize: { xs: '1.2rem', sm: '1.5rem', md: '1.8rem' }, 
-              fontWeight: 'bold', 
-              color: 'white',
-              display: 'flex',
-              alignItems: 'center',
-              gap: { xs: 0.5, sm: 1 },
-              whiteSpace: 'nowrap'
-            }}>
-              📚 BlogHub
-            </Box>
+    <header className="bg-white/80 dark:bg-gray-950/80 backdrop-blur-sm border-b border-gray-200 dark:border-gray-800 sticky top-0 z-50">
+      <div className="max-w-6xl mx-auto px-4 py-4">
+        <div className="flex items-center justify-between">
+          <Link to="/" className="flex items-center gap-2">
+            <div className="w-8 h-8 bg-gray-900 dark:bg-gray-100 rounded-lg flex items-center justify-center">
+              <span className="text-white dark:text-gray-900">B</span>
+            </div>
+            <span className="text-gray-900 dark:text-gray-100">Blogify</span>
           </Link>
 
-          {/* Navigation Links */}
-          <Box sx={{ 
-            display: 'flex', 
-            gap: { xs: 0.5, sm: 1, md: 2 }, 
-            alignItems: 'center',
-            flexShrink: 1,
-            minWidth: 0
-          }}>
-            <Link to="/blogs" style={{ textDecoration: 'none' }}>
-              <Button 
-                sx={{ 
-                  color: 'white', 
-                  '&:hover': { opacity: 0.8 },
-                  fontSize: { xs: '0.75rem', sm: '0.875rem' },
-                  px: { xs: 1, sm: 2 },
-                  minWidth: 'auto'
-                }}
-              >
-                Blogs
-              </Button>
+          <nav className="hidden md:flex items-center gap-6">
+            <Link
+              to="/"
+              className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100"
+            >
+              Home
             </Link>
-            
-            {isAuthenticated && (
-              <Link to="/dashboard" style={{ textDecoration: 'none' }}>
-                <Button 
-                  sx={{ 
-                    color: 'white', 
-                    '&:hover': { opacity: 0.8 },
-                    fontSize: { xs: '0.75rem', sm: '0.875rem' },
-                    px: { xs: 1, sm: 2 },
-                    minWidth: 'auto',
-                    display: { xs: 'none', sm: 'inline-flex' }
-                  }}
-                >
-                  Dashboard
-                </Button>
-              </Link>
-            )}
+            <Link
+              to="/blog"
+              className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100"
+            >
+              Blog
+            </Link>
+            <Link
+              to="/about"
+              className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100"
+            >
+              About
+            </Link>
+          </nav>
 
-            {/* Auth Buttons */}
-            <Box sx={{ 
-              display: 'flex', 
-              gap: { xs: 0.5, sm: 1 }, 
-              alignItems: 'center',
-              flexShrink: 0
-            }}>
-              {/* Theme Toggle Button */}
-              <IconButton
-                onClick={toggleTheme}
-                size="small"
-                sx={{ 
-                  color: 'white',
-                  '&:hover': { backgroundColor: 'rgba(255,255,255,0.1)' },
-                  padding: { xs: '6px', sm: '8px' }
-                }}
-                title={`Switch to ${themeMode === 'light' ? 'dark' : 'light'} mode`}
-              >
-                {themeMode === 'light' ? '🌙' : '☀️'}
-              </IconButton>
-              
-              {isAuthenticated ? (
-                <>
-                  <Button
-                    onClick={handleMenuOpen}
-                    sx={{
-                      color: 'white',
-                      backgroundColor: 'rgba(255,255,255,0.2)',
-                      '&:hover': { backgroundColor: 'rgba(255,255,255,0.3)' },
-                      textTransform: 'none',
-                      fontSize: { xs: '0.75rem', sm: '0.875rem', md: '1rem' },
-                      px: { xs: 1, sm: 2 },
-                      minWidth: 'auto',
-                      maxWidth: { xs: '100px', sm: '150px' },
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                      whiteSpace: 'nowrap'
-                    }}
-                  >
-                    {user?.name}
-                  </Button>
-                  <Menu
-                    anchorEl={anchorEl}
-                    open={Boolean(anchorEl)}
-                    onClose={handleMenuClose}
-                  >
-                    <MenuItem disabled>
-                      {user?.email}
-                    </MenuItem>
-                    <MenuItem onClick={handleSignOut}>
-                      Sign Out
-                    </MenuItem>
-                  </Menu>
-                </>
-              ) : (
-                <>
-                  <Link to="/sign-in" style={{ textDecoration: 'none' }}>
-                    <Button 
-                      variant="outlined" 
-                      sx={{ 
-                        color: 'white', 
-                        borderColor: 'white',
-                        '&:hover': { backgroundColor: 'rgba(255,255,255,0.1)' },
-                        fontSize: { xs: '0.7rem', sm: '0.875rem' },
-                        px: { xs: 1, sm: 2 },
-                        minWidth: 'auto'
-                      }}
-                    >
-                      Sign In
-                    </Button>
-                  </Link>
-                  <Link to="/sign-up" style={{ textDecoration: 'none' }}>
-                    <Button 
-                      variant="contained" 
-                      sx={{ 
-                        backgroundColor: 'white', 
-                        color: 'primary.main',
-                        fontWeight: 'bold',
-                        '&:hover': { backgroundColor: '#f0f0f0' },
-                        fontSize: { xs: '0.7rem', sm: '0.875rem' },
-                        px: { xs: 1, sm: 2 },
-                        minWidth: 'auto'
-                      }}
-                    >
-                      Sign Up
-                    </Button>
-                  </Link>
-                </>
-              )}
-            </Box>
-          </Box>
-        </Toolbar>
-      </Container>
-    </AppBar>
+          <div className="flex items-center gap-3">
+            <ThemeToggle />
+            <Button variant="ghost" size="sm">
+              Log In
+            </Button>
+            <Link to="/create">
+              <Button size="sm">Sign Up</Button>
+            </Link>
+          </div>
+        </div>
+      </div>
+    </header>
   );
 }

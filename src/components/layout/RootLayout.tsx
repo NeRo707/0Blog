@@ -2,9 +2,9 @@
 import { Outlet } from 'react-router';
 import { Box } from '@mui/material';
 import Navbar from './Navbar';
-import Footer from './Footer';
 import { ChatBubble } from '../chat/ChatBubble';
 import { useAuthStore } from '../../store/authStore';
+import { Footer } from './Footer';
 
 export default function RootLayout() {
   const { isAuthenticated } = useAuthStore();

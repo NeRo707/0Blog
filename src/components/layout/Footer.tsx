@@ -1,193 +1,106 @@
-import {
-  Box,
-  Container,
-  Typography,
-  Link,
-  Stack,
-  Divider,
-} from "@mui/material";
-import { Link as RouterLink } from "react-router";
+import { Link } from 'react-router';
+import { Github, Twitter, Linkedin } from 'lucide-react';
 
-export default function Footer() {
-  const currentYear = new Date().getFullYear();
-
+export function Footer() {
   return (
-    <Box
-      sx={{
-        bgcolor: "background.paper",
-        borderTop: 1,
-        borderColor: "divider",
-        color: "text.secondary",
-        marginTop: "auto",
-        paddingTop: 6,
-        paddingBottom: 3,
-      }}
-    >
-      <Container maxWidth="lg">
-        <Stack spacing={4} sx={{ marginBottom: 4 }}>
-          <Box
-            sx={{
-              display: "grid",
-              gridTemplateColumns: {
-                xs: "1fr",
-                sm: "1fr 1fr",
-                md: "repeat(4, 1fr)",
-              },
-              gap: 4,
-            }}
-          >
-            {/* Brand Section */}
-            <Box>
-              <Typography
-                variant="h6"
-                sx={{ fontWeight: "bold", marginBottom: 2 }}
-              >
-                🐻‍❄️ BlogHub
-              </Typography>
-              <Typography variant="body2" sx={{ color: "text.secondary" }}>
-                Your platform for discovering and sharing amazing blog posts.
-              </Typography>
-            </Box>
+    <footer className="bg-white dark:bg-gray-950 border-t border-gray-200 dark:border-gray-800">
+      <div className="max-w-6xl mx-auto px-4 py-12">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+          {/* Brand */}
+          <div className="col-span-1 md:col-span-2">
+            <div className="flex items-center gap-2 mb-4">
+              <div className="w-8 h-8 bg-gray-900 dark:bg-gray-100 rounded-lg flex items-center justify-center">
+                <span className="text-white dark:text-gray-900">B</span>
+              </div>
+              <span className="text-gray-900 dark:text-gray-100">Blogify</span>
+            </div>
+            <p className="text-gray-600 dark:text-gray-400 max-w-md">
+              A minimal and elegant platform for sharing your ideas, stories, and knowledge with the world.
+            </p>
+          </div>
 
-            {/* Quick Links */}
-            <Box>
-              <Typography
-                variant="h6"
-                sx={{ fontWeight: "bold", marginBottom: 2 }}
-              >
-                Quick Links
-              </Typography>
-              <Stack gap={1}>
-                <Link
-                  component={RouterLink}
-                  to="/"
-                  sx={{
-                    color: "text.secondary",
-                    textDecoration: "none",
-                    "&:hover": { color: "primary.main" },
-                  }}
-                >
-                  Home
+          {/* Quick Links */}
+          <div>
+            <h3 className="text-gray-900 dark:text-gray-100 mb-4">Quick Links</h3>
+            <ul className="space-y-2">
+              <li>
+                <Link to="/blog" className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100">
+                  Blog
                 </Link>
-                <Link
-                  component={RouterLink}
-                  to="/dashboard"
-                  sx={{
-                    color: "text.secondary",
-                    textDecoration: "none",
-                    "&:hover": { color: "primary.main" },
-                  }}
-                >
-                  Dashboard
-                </Link>
-              </Stack>
-            </Box>
-
-            {/* Resources */}
-            <Box>
-              <Typography
-                variant="h6"
-                sx={{ fontWeight: "bold", marginBottom: 2 }}
-              >
-                Resources
-              </Typography>
-              <Stack gap={1}>
-                <Link
-                  href="#"
-                  sx={{
-                    color: "text.secondary",
-                    textDecoration: "none",
-                    "&:hover": { color: "primary.main" },
-                  }}
-                >
+              </li>
+              <li>
+                <Link to="/about" className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100">
                   About
                 </Link>
-                <Link
-                  href="#"
-                  sx={{
-                    color: "text.secondary",
-                    textDecoration: "none",
-                    "&:hover": { color: "primary.main" },
-                  }}
-                >
+              </li>
+              <li>
+                <Link to="/create" className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100">
+                  Write
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Legal */}
+          <div>
+            <h3 className="text-gray-900 dark:text-gray-100 mb-4">Legal</h3>
+            <ul className="space-y-2">
+              <li>
+                <a href="#" className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100">
+                  Privacy Policy
+                </a>
+              </li>
+              <li>
+                <a href="#" className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100">
+                  Terms of Service
+                </a>
+              </li>
+              <li>
+                <a href="#" className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100">
                   Contact
-                </Link>
-              </Stack>
-            </Box>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
 
-            {/* Social */}
-            <Box>
-              <Typography
-                variant="h6"
-                sx={{ fontWeight: "bold", marginBottom: 2 }}
-              >
-                Follow Us
-              </Typography>
-              <Box sx={{ display: "flex", gap: 2 }}>
-                <Link
-                  href="#"
-                  sx={{
-                    fontSize: "1.5rem",
-                    "&:hover": { transform: "scale(1.1)" },
-                  }}
-                >
-                  🐻‍❄️
-                </Link>
-                <Link
-                  href="#"
-                  sx={{
-                    fontSize: "1.5rem",
-                    "&:hover": { transform: "scale(1.1)" },
-                  }}
-                >
-                  🐻‍❄️
-                </Link>
-                <Link
-                  href="#"
-                  sx={{
-                    fontSize: "1.5rem",
-                    "&:hover": { transform: "scale(1.1)" },
-                  }}
-                >
-                  🐻‍❄️
-                </Link>
-              </Box>
-            </Box>
-          </Box>
-        </Stack>
-
-        <Divider sx={{ bgcolor: "divider", margin: "2rem 0" }} />
-
-        {/* Bottom Copyright */}
-        <Box sx={{ textAlign: "center" }}>
-          <Typography variant="body2" sx={{ color: "text.secondary" }}>
-            © {currentYear} BlogHub. All rights reserved. |
-            <Link
-              href="#"
-              sx={{
-                color: "primary.main",
-                textDecoration: "none",
-                marginLeft: 1,
-                "&:hover": { textDecoration: "underline" },
-              }}
+        {/* Bottom Bar */}
+        <div className="pt-8 border-t border-gray-200 dark:border-gray-800 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-gray-600 dark:text-gray-400">
+            © 2025 Blogify. All rights reserved.
+          </p>
+          
+          <div className="flex items-center gap-4">
+            <a
+              href="https://twitter.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100"
+              aria-label="Twitter"
             >
-              Privacy Policy
-            </Link>{" "}
-            |
-            <Link
-              href="#"
-              sx={{
-                color: "primary.main",
-                textDecoration: "none",
-                marginLeft: 1,
-                "&:hover": { textDecoration: "underline" },
-              }}
+              <Twitter className="w-5 h-5" />
+            </a>
+            <a
+              href="https://github.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100"
+              aria-label="GitHub"
             >
-              Terms of Service
-            </Link>
-          </Typography>
-        </Box>
-      </Container>
-    </Box>
+              <Github className="w-5 h-5" />
+            </a>
+            <a
+              href="https://linkedin.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100"
+              aria-label="LinkedIn"
+            >
+              <Linkedin className="w-5 h-5" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
   );
 }

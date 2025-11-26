@@ -67,19 +67,19 @@ export const UserSearchDialog = ({ open, onClose }: UserSearchDialogProps) => {
 
   return (
     <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
-      <DialogTitle sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <Typography variant="h6">New Chat</Typography>
+      <DialogTitle sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', px: { xs: 2, sm: 3 }, py: { xs: 1.5, sm: 2 } }}>
+        <Typography variant="h6" sx={{ fontSize: { xs: '1.1rem', sm: '1.25rem' } }}>New Chat</Typography>
         <IconButton size="small" onClick={onClose}>
           <CloseIcon />
         </IconButton>
       </DialogTitle>
-      <DialogContent>
+      <DialogContent sx={{ px: { xs: 2, sm: 3 }, py: { xs: 1.5, sm: 2 } }}>
         <TextField
           fullWidth
           placeholder="Search users by name or email..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          sx={{ mb: 2 }}
+          sx={{ mb: 2, fontSize: { xs: '0.95rem', sm: '1rem' } }}
           autoFocus
         />
 
@@ -93,13 +93,16 @@ export const UserSearchDialog = ({ open, onClose }: UserSearchDialogProps) => {
               users.map((user) => (
                 <ListItem key={user.$id} disablePadding>
                   <ListItemButton onClick={() => handleSelectUser(user.userId)}>
-                    <ListItemText primary={user.name} secondary={user.email} />
+                    <ListItemText 
+                      primary={<Typography sx={{ fontSize: { xs: '0.95rem', sm: '1rem' } }}>{user.name}</Typography>} 
+                      secondary={<Typography sx={{ fontSize: { xs: '0.8rem', sm: '0.9rem' } }}>{user.email}</Typography>} 
+                    />
                   </ListItemButton>
                 </ListItem>
               ))
             ) : (
               <Box sx={{ py: 4, textAlign: 'center' }}>
-                <Typography color="text.secondary">
+                <Typography color="text.secondary" sx={{ fontSize: { xs: '0.95rem', sm: '1rem' } }}>
                   {searchTerm ? 'No users found' : 'No other users available'}
                 </Typography>
               </Box>
