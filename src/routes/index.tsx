@@ -3,15 +3,16 @@ import { createHashRouter } from "react-router";
 import { Box } from "@mui/material";
 
 // Pages
-import DashboardPage from "../pages/dashboard/DashboardPage";
-import BlogListPage from "../pages/BlogListPage";
-import BlogDetailPage from "../pages/BlogDetailPage";
 import CreateBlogPage from "../pages/CreateBlogPage";
 import SignInPage from "../pages/SignInPage";
 import SignUpPage from "../pages/SignUpPage";
 import RootLayout from "../components/layout/RootLayout";
 import { ProtectedRoute } from "../components/auth/ProtectedRoute";
 import { LandingPage } from "../pages/HomePage";
+import { AboutPage } from "@/pages/AboutPage";
+import { BlogsPage } from "@/pages/BlogsPage";
+import { PostPage } from "@/pages/PostPage";
+import { ProfilePage } from "@/pages/ProfilePage";
 
 export const router = createHashRouter([
   {
@@ -23,13 +24,13 @@ export const router = createHashRouter([
         element: <LandingPage />,
       },
       {
-        path: "blogs",
-        element: <BlogListPage />,
+        path: "blog",
+        element: <BlogsPage />,
       },
       {
-        path: "blogs/:id",
+        path: "blog/:id",
         element: (
-            <BlogDetailPage />
+            <PostPage />
         ),
       },
       {
@@ -41,10 +42,18 @@ export const router = createHashRouter([
         ),
       },
       {
+        path: "profile/:userId",
+        element: (
+          <ProtectedRoute>
+            <ProfilePage />
+          </ProtectedRoute>
+        ), 
+      },
+      {
         path: "dashboard",
         element: (
           <ProtectedRoute>
-            <DashboardPage />
+            <ProfilePage />
           </ProtectedRoute>
         ),
       },
@@ -56,6 +65,10 @@ export const router = createHashRouter([
         path: "sign-up",
         element: <SignUpPage />,
       },
+      {
+        path: "about",
+        element: <AboutPage />
+      }
     ],
   },
   {

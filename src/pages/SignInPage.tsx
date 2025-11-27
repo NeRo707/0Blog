@@ -1,9 +1,14 @@
 import { useNavigate } from 'react-router';
-import { Container, Box, TextField, Button, Typography, Card, CircularProgress } from '@mui/material';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useSignInMutation } from '../hooks/useAuthMutations';
 import { signInSchema, type SignInFormData } from '../types/auth.validation';
+import { Card } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Loader2 } from 'lucide-react';
 
 export default function SignInPage() {
   const navigate = useNavigate();
@@ -35,55 +40,75 @@ export default function SignInPage() {
   };
 
   return (
-    <Container maxWidth="sm" sx={{ py: 6 }}>
-      <Card sx={{ p: 4 }}>
-        <Typography variant="h4" sx={{ mb: 3, fontWeight: 'bold', textAlign: 'center' }}>
-          Sign In
-        </Typography>
+    <main className="max-w-md mx-auto px-4 py-12">
+      <Card className="p-8">
+        <div className="mb-6 text-center">
+          <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-2">
+            Sign In
+          </h1>
+          <p className="text-gray-600 dark:text-gray-400">
+            Welcome back! Please sign in to continue
+          </p>
+        </div>
 
-        <Box component="form" onSubmit={handleSubmit(onSubmit)} sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-          <TextField
-            label="Email"
-            type="email"
-            fullWidth
-            disabled={isPending}
-            error={!!errors.email}
-            helperText={errors.email?.message}
-            {...register('email')}
-          />
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+          <div className="space-y-2">
+            <Label htmlFor="email">Email</Label>
+            <Input
+              id="email"
+              type="email"
+              placeholder="Enter your email"
+              disabled={isPending}
+              {...register('email')}
+            />
+            {errors.email && (
+              <p className="text-sm text-red-500">{errors.email.message}</p>
+            )}
+          </div>
           
-          <TextField
-            label="Password"
-            type="password"
-            fullWidth
-            disabled={isPending}
-            error={!!errors.password}
-            helperText={errors.password?.message}
-            {...register('password')}
-          />
+          <div className="space-y-2">
+            <Label htmlFor="password">Password</Label>
+            <Input
+              id="password"
+              type="password"
+              placeholder="Enter your password"
+              disabled={isPending}
+              {...register('password')}
+            />
+            {errors.password && (
+              <p className="text-sm text-red-500">{errors.password.message}</p>
+            )}
+          </div>
           
           <Button
             type="submit"
-            variant="contained"
-            color="primary"
+            className="w-full mt-6"
             disabled={isPending}
-            sx={{ mt: 2 }}
           >
-            {isPending ? <CircularProgress size={24} /> : 'Sign In'}
+            {isPending ? (
+              <>
+                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                Signing in...
+              </>
+            ) : (
+              'Sign In'
+            )}
           </Button>
-        </Box>
+        </form>
 
-        <Typography sx={{ mt: 3, textAlign: 'center' }}>
-          Don't have an account?{' '}
+        <div className="mt-6 text-center text-sm">
+          <span className="text-gray-600 dark:text-gray-400">
+            Don't have an account?{' '}
+          </span>
           <Button
-            color="primary"
+            variant="link"
+            className="p-0 h-auto font-semibold"
             onClick={() => navigate('/sign-up')}
-            sx={{ textTransform: 'none', fontSize: 'inherit' }}
           >
             Sign Up
           </Button>
-        </Typography>
+        </div>
       </Card>
-    </Container>
+    </main>
   );
 }

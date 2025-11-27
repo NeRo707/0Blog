@@ -1,9 +1,13 @@
 import { useNavigate } from 'react-router';
-import { Container, Box, TextField, Button, Typography, Card, CircularProgress } from '@mui/material';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useSignUpMutation } from '../hooks/useAuthMutations';
 import { signUpSchema, type SignUpFormData } from '../types/auth.validation';
+import { Card } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
+import { Loader2 } from 'lucide-react';
 
 export default function SignUpPage() {
   const navigate = useNavigate();
@@ -35,64 +39,89 @@ export default function SignUpPage() {
   };
 
   return (
-    <Container maxWidth="sm" sx={{ py: 6 }}>
-      <Card sx={{ p: 4 }}>
-        <Typography variant="h4" sx={{ mb: 3, fontWeight: 'bold', textAlign: 'center' }}>
-          Create Account
-        </Typography>
+    <main className="max-w-md mx-auto px-4 py-12">
+      <Card className="p-8">
+        <div className="mb-6 text-center">
+          <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-2">
+            Create Account
+          </h1>
+          <p className="text-gray-600 dark:text-gray-400">
+            Join us and start sharing your ideas
+          </p>
+        </div>
 
-        <Box component="form" onSubmit={handleSubmit(onSubmit)} sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-          <TextField
-            label="Full Name"
-            fullWidth
-            disabled={isPending}
-            error={!!errors.name}
-            helperText={errors.name?.message}
-            {...register('name')}
-          />
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+          <div className="space-y-2">
+            <Label htmlFor="name">Full Name</Label>
+            <Input
+              id="name"
+              type="text"
+              placeholder="Enter your full name"
+              disabled={isPending}
+              {...register('name')}
+            />
+            {errors.name && (
+              <p className="text-sm text-red-500">{errors.name.message}</p>
+            )}
+          </div>
           
-          <TextField
-            label="Email"
-            type="email"
-            fullWidth
-            disabled={isPending}
-            error={!!errors.email}
-            helperText={errors.email?.message}
-            {...register('email')}
-          />
+          <div className="space-y-2">
+            <Label htmlFor="email">Email</Label>
+            <Input
+              id="email"
+              type="email"
+              placeholder="Enter your email"
+              disabled={isPending}
+              {...register('email')}
+            />
+            {errors.email && (
+              <p className="text-sm text-red-500">{errors.email.message}</p>
+            )}
+          </div>
           
-          <TextField
-            label="Password"
-            type="password"
-            fullWidth
-            disabled={isPending}
-            error={!!errors.password}
-            helperText={errors.password?.message}
-            {...register('password')}
-          />
+          <div className="space-y-2">
+            <Label htmlFor="password">Password</Label>
+            <Input
+              id="password"
+              type="password"
+              placeholder="Create a password"
+              disabled={isPending}
+              {...register('password')}
+            />
+            {errors.password && (
+              <p className="text-sm text-red-500">{errors.password.message}</p>
+            )}
+          </div>
           
           <Button
             type="submit"
-            variant="contained"
-            color="primary"
+            className="w-full mt-6"
             disabled={isPending}
-            sx={{ mt: 2 }}
           >
-            {isPending ? <CircularProgress size={24} /> : 'Sign Up'}
+            {isPending ? (
+              <>
+                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                Creating account...
+              </>
+            ) : (
+              'Sign Up'
+            )}
           </Button>
-        </Box>
+        </form>
 
-        <Typography sx={{ mt: 3, textAlign: 'center' }}>
-          Already have an account?{' '}
+        <div className="mt-6 text-center text-sm">
+          <span className="text-gray-600 dark:text-gray-400">
+            Already have an account?{' '}
+          </span>
           <Button
-            color="primary"
+            variant="link"
+            className="p-0 h-auto font-semibold"
             onClick={() => navigate('/sign-in')}
-            sx={{ textTransform: 'none', fontSize: 'inherit' }}
           >
             Sign In
           </Button>
-        </Typography>
+        </div>
       </Card>
-    </Container>
+    </main>
   );
 }

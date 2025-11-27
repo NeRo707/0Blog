@@ -13,16 +13,12 @@ import {
 import { posts } from "../lib/mock-data";
 import { Link } from "react-router";
 import { Button } from "../components/ui/button";
-import { Footer } from "../components/layout/Footer";
 
 export function LandingPage() {
   const featuredPosts = posts.slice(0, 3);
 
   return (
     <div className="min-h-screen">
-      {/* Header / Navbar */}
-
-
       {/* Hero Section */}
       <section className="bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-950 py-20 md:py-32 px-4">
         <div className="max-w-5xl mx-auto text-center">
@@ -154,7 +150,7 @@ export function LandingPage() {
                   ))}
                 </div>
 
-                <Link to={`/post/${post.id}`}>
+                <Link to={`/blog/${post.id}`}>
                   <h3 className="text-gray-900 dark:text-gray-100 mb-3 hover:text-gray-700 dark:hover:text-gray-300">
                     {post.title}
                   </h3>
@@ -215,9 +211,6 @@ export function LandingPage() {
           </div>
         </div>
       </section>
-
-      {/* Footer */}
-      <Footer />
     </div>
   );
 }

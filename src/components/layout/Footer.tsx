@@ -33,11 +33,6 @@ export function Footer() {
                   About
                 </Link>
               </li>
-              <li>
-                <Link to="/create" className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100">
-                  Write
-                </Link>
-              </li>
             </ul>
           </div>
 

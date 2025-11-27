@@ -1,5 +1,5 @@
 export interface Blog {
-  id: string;
+  $id: string;
   title: string;
   excerpt: string;
   content?: string; // Full blog content/body

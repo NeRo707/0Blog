@@ -21,7 +21,7 @@ interface BlogDocument extends Models.Document {
  * Helper function to map Appwrite document to Blog type
  */
 const mapDocToBlog = (doc: BlogDocument): Blog => ({
-  id: doc.$id,
+  $id: doc.$id,
   title: doc.title,
   excerpt: doc.excerpt,
   content: doc.content,
