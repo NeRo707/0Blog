@@ -3,7 +3,6 @@ import { createHashRouter } from "react-router";
 import { Box } from "@mui/material";
 
 // Pages
-import HomePage from "../pages/HomePage";
 import DashboardPage from "../pages/dashboard/DashboardPage";
 import BlogListPage from "../pages/BlogListPage";
 import BlogDetailPage from "../pages/BlogDetailPage";
@@ -12,6 +11,7 @@ import SignInPage from "../pages/SignInPage";
 import SignUpPage from "../pages/SignUpPage";
 import RootLayout from "../components/layout/RootLayout";
 import { ProtectedRoute } from "../components/auth/ProtectedRoute";
+import { LandingPage } from "../pages/HomePage";
 
 export const router = createHashRouter([
   {
@@ -20,7 +20,7 @@ export const router = createHashRouter([
     children: [
       {
         index: true,
-        element: <HomePage />,
+        element: <LandingPage />,
       },
       {
         path: "blogs",

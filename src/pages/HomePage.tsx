@@ -1,321 +1,223 @@
-// src/pages/HomePage.tsx
-import { Link as RouterLink } from 'react-router';
-import { useAuth } from '../hooks/useAuth';
-import { Container, Box, Typography, Button, Card, CardContent } from '@mui/material';
-import BlogCard from '../components/layout/BlogCard';
-import { useBlogs } from '../hooks/useBlogs';
+import { Card } from "../components/ui/card";
+import { Avatar, AvatarFallback, AvatarImage } from "../components/ui/avatar";
+import { Badge } from "../components/ui/badge";
+import {
+  PenSquare,
+  Users,
+  Sparkles,
+  BookOpen,
+  Heart,
+  TrendingUp,
+  ArrowRight,
+} from "lucide-react";
+import { posts } from "../lib/mock-data";
+import { Link } from "react-router";
+import { Button } from "../components/ui/button";
+import { Footer } from "../components/layout/Footer";
 
-export default function HomePage() {
-  const { isAuthenticated } = useAuth();
-
-  const featuredBlogs = useBlogs().data?.slice(0, 3) || [];
+export function LandingPage() {
+  const featuredPosts = posts.slice(0, 3);
 
   return (
-    <>
+    <div className="min-h-screen">
+      {/* Header / Navbar */}
+
+
       {/* Hero Section */}
-      <Box sx={{ 
-        bgcolor: 'primary.main',
-        color: 'white',
-        py: { xs: 6, sm: 8, md: 14 },
-        mb: { xs: 4, sm: 6, md: 8 },
-        width: '100%',
-        overflowX: 'hidden'
-      }}>
-        <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3 } }}>
-          <Box sx={{ 
-            display: 'grid', 
-            gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, 
-            gap: { xs: 3, sm: 4 },
-            alignItems: 'center'
-          }}>
-            <Box>
-              <Typography 
-                variant="h3" 
-                sx={{ 
-                  fontWeight: 700, 
-                  mb: 2, 
-                  lineHeight: 1.2,
-                  fontSize: { xs: '1.75rem', sm: '2.5rem', md: '3rem' }
-                }}
-              >
-                Welcome to BlogHub
-              </Typography>
-              <Typography 
-                variant="h6" 
-                sx={{ 
-                  mb: { xs: 3, sm: 4 }, 
-                  opacity: 0.95, 
-                  fontWeight: 300,
-                  fontSize: { xs: '0.95rem', sm: '1.1rem', md: '1.25rem' }
-                }}
-              >
-                Discover amazing articles about web development, design, and technology trends. Share your knowledge with the world.
-              </Typography>
-              <Box sx={{ 
-                display: 'flex', 
-                gap: { xs: 1.5, sm: 2 }, 
-                flexWrap: 'wrap',
-                justifyContent: { xs: 'center', sm: 'flex-start' }
-              }}>
-                <Button 
-                  component={RouterLink}
-                  to="/blogs"
-                  variant="contained" 
-                  size="large"
-                  sx={{ 
-                    backgroundColor: 'white', 
-                    color: 'primary.main',
-                    fontWeight: 'bold',
-                    '&:hover': { backgroundColor: '#f0f0f0' },
-                    fontSize: { xs: '0.875rem', sm: '1rem' },
-                    px: { xs: 2, sm: 3 }
-                  }}
-                >
-                  Read Articles
-                </Button>
-                {!isAuthenticated && (
-                  <Button 
-                    component={RouterLink}
-                    to="/sign-up"
-                    variant="outlined" 
-                    size="large"
-                    sx={{ 
-                      borderColor: 'white', 
-                      color: 'white',
-                      fontWeight: 'bold',
-                      '&:hover': { backgroundColor: 'rgba(255,255,255,0.1)' },
-                      fontSize: { xs: '0.875rem', sm: '1rem' },
-                      px: { xs: 2, sm: 3 }
-                    }}
-                  >
-                    Get Started
-                  </Button>
-                )}
-                {isAuthenticated && (
-                  <Button 
-                    component={RouterLink}
-                    to="/dashboard"
-                    variant="outlined" 
-                    size="large"
-                    sx={{ 
-                      borderColor: 'white', 
-                      color: 'white',
-                      fontWeight: 'bold',
-                      '&:hover': { backgroundColor: 'rgba(255,255,255,0.1)' },
-                      fontSize: { xs: '0.875rem', sm: '1rem' },
-                      px: { xs: 2, sm: 3 }
-                    }}
-                  >
-                    Dashboard
-                  </Button>
-                )}
-              </Box>
-            </Box>
-            <Box
-              component="img"
-              src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&h=400&fit=crop"
-              alt="Hero"
-              sx={{ 
-                width: '100%', 
-                maxWidth: '100%',
-                height: 'auto',
-                borderRadius: 2, 
-                display: { xs: 'none', md: 'block' } 
-              }}
-            />
-          </Box>
-        </Container>
-      </Box>
+      <section className="bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-950 py-20 md:py-32 px-4">
+        <div className="max-w-5xl mx-auto text-center">
+          <div className="inline-flex items-center gap-2 bg-gray-900 dark:bg-gray-100 text-white dark:text-gray-900 px-4 py-2 rounded-full mb-6">
+            <Sparkles className="w-4 h-4" />
+            <span>Welcome to Blogify</span>
+          </div>
+
+          <h1 className="text-gray-900 dark:text-gray-100 mb-6">
+            Share Your Stories with the World
+          </h1>
+
+          <p className="text-gray-600 dark:text-gray-400 mb-8 max-w-2xl mx-auto text-lg">
+            Create, read, and connect through blogs. A minimal platform for
+            writers and readers to share knowledge and inspiration.
+          </p>
+
+          <div className="flex flex-wrap gap-4 justify-center">
+            <Link to="/create">
+              <Button size="lg" className="gap-2">
+                Get Started
+                <ArrowRight className="w-5 h-5" />
+              </Button>
+            </Link>
+            <Link to="/blog">
+              <Button size="lg" variant="outline" className="gap-2">
+                Explore Blogs
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {/* Features Section */}
-      <Container maxWidth="lg" sx={{ mb: { xs: 6, sm: 8, md: 10 }, px: { xs: 2, sm: 3 } }}>
-        <Box sx={{ textAlign: 'center', mb: { xs: 4, sm: 6 } }}>
-          <Typography 
-            variant="h4" 
-            sx={{ 
-              fontWeight: 'bold', 
-              mb: 2,
-              fontSize: { xs: '1.5rem', sm: '2rem', md: '2.125rem' }
-            }}
-          >
-            Why Choose BlogHub?
-          </Typography>
-          <Typography 
-            variant="body1" 
-            color="textSecondary" 
-            sx={{ 
-              mb: 4,
-              fontSize: { xs: '0.875rem', sm: '1rem' },
-              px: { xs: 2, sm: 0 }
-            }}
-          >
-            Your one-stop platform for all things web development
-          </Typography>
-        </Box>
+      <section className="py-20 px-4 bg-white dark:bg-gray-950">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-gray-900 dark:text-gray-100 mb-4">
+              Why Choose Blogify?
+            </h2>
+            <p className="text-gray-600 dark:text-gray-400">
+              Everything you need to share your voice
+            </p>
+          </div>
 
-        <Box sx={{ 
-          display: 'grid', 
-          gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' }, 
-          gap: { xs: 2, sm: 3 }
-        }}>
-          <Card sx={{ 
-            height: '100%',
-            transition: 'all 0.3s ease',
-            '&:hover': { 
-              transform: 'translateY(-8px)',
-              boxShadow: '0 12px 24px rgba(0, 0, 0, 0.15)'
-            }
-          }}>
-            <CardContent sx={{ textAlign: 'center', py: 4 }}>
-              <Typography variant="h3" sx={{ mb: 2 }}>📚</Typography>
-              <Typography variant="h6" sx={{ fontWeight: 'bold', mb: 1 }}>Rich Content</Typography>
-              <Typography variant="body2" color="textSecondary">
-                Quality articles about web development, design, and technology
-              </Typography>
-            </CardContent>
-          </Card>
+          <div className="grid md:grid-cols-4 gap-6">
+            <Card className="p-6 text-center hover:shadow-lg transition-shadow border-2">
+              <div className="w-14 h-14 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center mx-auto mb-4">
+                <PenSquare className="w-7 h-7 text-blue-600 dark:text-blue-400" />
+              </div>
+              <h3 className="text-gray-900 dark:text-gray-100 mb-2">
+                Write & Publish
+              </h3>
+              <p className="text-gray-600 dark:text-gray-400">
+                Create beautiful posts with our simple editor
+              </p>
+            </Card>
 
-          <Card sx={{ 
-            height: '100%',
-            transition: 'all 0.3s ease',
-            '&:hover': { 
-              transform: 'translateY(-8px)',
-              boxShadow: '0 12px 24px rgba(0, 0, 0, 0.15)'
-            }
-          }}>
-            <CardContent sx={{ textAlign: 'center', py: 4 }}>
-              <Typography variant="h3" sx={{ mb: 2 }}>🚀</Typography>
-              <Typography variant="h6" sx={{ fontWeight: 'bold', mb: 1 }}>Easy to Share</Typography>
-              <Typography variant="body2" color="textSecondary">
-                Share your thoughts and knowledge with a growing community
-              </Typography>
-            </CardContent>
-          </Card>
+            <Card className="p-6 text-center hover:shadow-lg transition-shadow border-2">
+              <div className="w-14 h-14 bg-green-100 dark:bg-green-900/30 rounded-lg flex items-center justify-center mx-auto mb-4">
+                <BookOpen className="w-7 h-7 text-green-600 dark:text-green-400" />
+              </div>
+              <h3 className="text-gray-900 dark:text-gray-100 mb-2">
+                Discover Content
+              </h3>
+              <p className="text-gray-600 dark:text-gray-400">
+                Find inspiring stories from talented writers
+              </p>
+            </Card>
 
-          <Card sx={{ 
-            height: '100%',
-            transition: 'all 0.3s ease',
-            '&:hover': { 
-              transform: 'translateY(-8px)',
-              boxShadow: '0 12px 24px rgba(0, 0, 0, 0.15)'
-            }
-          }}>
-            <CardContent sx={{ textAlign: 'center', py: 4 }}>
-              <Typography variant="h3" sx={{ mb: 2 }}>💡</Typography>
-              <Typography variant="h6" sx={{ fontWeight: 'bold', mb: 1 }}>Learn & Grow</Typography>
-              <Typography variant="body2" color="textSecondary">
-                Expand your knowledge with insights from industry experts
-              </Typography>
-            </CardContent>
-          </Card>
-        </Box>
-      </Container>
+            <Card className="p-6 text-center hover:shadow-lg transition-shadow border-2">
+              <div className="w-14 h-14 bg-purple-100 dark:bg-purple-900/30 rounded-lg flex items-center justify-center mx-auto mb-4">
+                <Users className="w-7 h-7 text-purple-600 dark:text-purple-400" />
+              </div>
+              <h3 className="text-gray-900 dark:text-gray-100 mb-2">
+                Follow & Engage
+              </h3>
+              <p className="text-gray-600 dark:text-gray-400">
+                Connect with writers and join discussions
+              </p>
+            </Card>
 
-      {/* Featured Articles */}
-      <Container maxWidth="lg" sx={{ mb: { xs: 6, sm: 8, md: 10 }, px: { xs: 2, sm: 3 } }}>
-        <Box sx={{ textAlign: 'center', mb: { xs: 4, sm: 6 } }}>
-          <Typography 
-            variant="h4" 
-            sx={{ 
-              fontWeight: 'bold', 
-              mb: 2,
-              fontSize: { xs: '1.5rem', sm: '2rem', md: '2.125rem' }
-            }}
-          >
-            Featured Articles
-          </Typography>
-          <Typography 
-            variant="body1" 
-            color="textSecondary"
-            sx={{ 
-              fontSize: { xs: '0.875rem', sm: '1rem' },
-              px: { xs: 2, sm: 0 }
-            }}
-          >
-            Check out our latest and greatest content
-          </Typography>
-        </Box>
+            <Card className="p-6 text-center hover:shadow-lg transition-shadow border-2">
+              <div className="w-14 h-14 bg-orange-100 dark:bg-orange-900/30 rounded-lg flex items-center justify-center mx-auto mb-4">
+                <TrendingUp className="w-7 h-7 text-orange-600 dark:text-orange-400" />
+              </div>
+              <h3 className="text-gray-900 dark:text-gray-100 mb-2">
+                Grow Your Reach
+              </h3>
+              <p className="text-gray-600 dark:text-gray-400">
+                Build your audience and make an impact
+              </p>
+            </Card>
+          </div>
+        </div>
+      </section>
 
-        <Box sx={{ 
-          display: 'grid', 
-          gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' }, 
-          gap: { xs: 2, sm: 3 }, 
-          mb: { xs: 3, sm: 4 }
-        }}>
-          {featuredBlogs.map((blog) => (
-            <BlogCard {...blog} key={blog.id} />
-          ))}
-        </Box>
+      {/* Featured Posts Preview Section */}
+      <section className="py-20 px-4 bg-gray-50 dark:bg-gray-900">
+        <div className="max-w-5xl mx-auto">
+          <div className="flex items-center justify-between mb-12">
+            <div>
+              <h2 className="text-gray-900 dark:text-gray-100 mb-2">
+                Popular Stories
+              </h2>
+              <p className="text-gray-600 dark:text-gray-400">
+                Discover what the community is reading
+              </p>
+            </div>
+            <Link to="/blog">
+              <Button variant="outline" className="gap-2">
+                View All
+                <ArrowRight className="w-4 h-4" />
+              </Button>
+            </Link>
+          </div>
 
-        <Box sx={{ textAlign: 'center' }}>
-          <Button 
-            component={RouterLink}
-            to="/blogs"
-            variant="contained"
-            color="primary"
-            size="large"
-            sx={{
-              fontSize: { xs: '0.875rem', sm: '1rem' },
-              px: { xs: 2, sm: 3 }
-            }}
-          >
-            View All Articles
-          </Button>
-        </Box>
-      </Container>
+          <div className="grid md:grid-cols-3 gap-6">
+            {featuredPosts.map((post) => (
+              <Card
+                key={post.id}
+                className="p-6 hover:shadow-lg transition-shadow"
+              >
+                <div className="flex flex-wrap gap-2 mb-4">
+                  {post.tags.slice(0, 2).map((tag) => (
+                    <Badge key={tag} variant="secondary">
+                      {tag}
+                    </Badge>
+                  ))}
+                </div>
+
+                <Link to={`/post/${post.id}`}>
+                  <h3 className="text-gray-900 dark:text-gray-100 mb-3 hover:text-gray-700 dark:hover:text-gray-300">
+                    {post.title}
+                  </h3>
+                </Link>
+
+                <p className="text-gray-600 dark:text-gray-400 mb-4 line-clamp-2">
+                  {post.excerpt}
+                </p>
+
+                <div className="flex items-center gap-2 pt-4 border-t border-gray-200 dark:border-gray-800">
+                  <Avatar className="w-8 h-8">
+                    <AvatarImage
+                      src={post.authorAvatar}
+                      alt={post.authorName}
+                    />
+                    <AvatarFallback>{post.authorName[0]}</AvatarFallback>
+                  </Avatar>
+                  <div className="flex-1">
+                    <p className="text-gray-900 dark:text-gray-100">
+                      {post.authorName}
+                    </p>
+                  </div>
+                  {post.comments.length > 0 && (
+                    <div className="flex items-center gap-1 text-gray-600 dark:text-gray-400">
+                      <Heart className="w-4 h-4" />
+                      <span>{post.comments.length}</span>
+                    </div>
+                  )}
+                </div>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* CTA Section */}
-      {!isAuthenticated && (
-        <Box sx={{ 
-          bgcolor: 'primary.main',
-          color: 'white',
-          py: { xs: 6, sm: 8, md: 10 },
-          textAlign: 'center',
-          mb: 4,
-          width: '100%',
-          overflowX: 'hidden'
-        }}>
-          <Container maxWidth="md" sx={{ px: { xs: 2, sm: 3 } }}>
-            <Typography 
-              variant="h4" 
-              sx={{ 
-                fontWeight: 'bold', 
-                mb: 2,
-                fontSize: { xs: '1.5rem', sm: '2rem', md: '2.125rem' }
-              }}
-            >
-              Ready to Start Writing?
-            </Typography>
-            <Typography 
-              variant="body1" 
-              sx={{ 
-                mb: { xs: 3, sm: 4 }, 
-                opacity: 0.95,
-                fontSize: { xs: '0.875rem', sm: '1rem' },
-                px: { xs: 2, sm: 0 }
-              }}
-            >
-              Join thousands of writers and share your insights with the community
-            </Typography>
-            <Button 
-              component={RouterLink}
-              to="/sign-up"
-              variant="contained"
-              size="large"
-              sx={{ 
-                backgroundColor: 'white', 
-                color: 'primary.main',
-                fontWeight: 'bold',
-                '&:hover': { backgroundColor: '#f0f0f0' },
-                fontSize: { xs: '0.875rem', sm: '1rem' },
-                px: { xs: 2, sm: 3 }
-              }}
-            >
-              Create Account
-            </Button>
-          </Container>
-        </Box>
-      )}
-    </>
+      <section className="py-20 px-4 bg-white dark:bg-gray-950">
+        <div className="max-w-3xl mx-auto text-center">
+          <h2 className="text-gray-900 dark:text-gray-100 mb-4">
+            Ready to Start Your Journey?
+          </h2>
+          <p className="text-gray-600 dark:text-gray-400 mb-8">
+            Join thousands of writers and readers. Share your stories, discover
+            new perspectives, and be part of our growing community.
+          </p>
+          <div className="flex flex-wrap gap-4 justify-center">
+            <Link to="/create">
+              <Button size="lg" className="gap-2">
+                <PenSquare className="w-5 h-5" />
+                Start Writing
+              </Button>
+            </Link>
+            <Link to="/blog">
+              <Button size="lg" variant="outline">
+                Browse Stories
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <Footer />
+    </div>
   );
 }
