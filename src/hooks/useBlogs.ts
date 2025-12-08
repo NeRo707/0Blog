@@ -1,14 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
-import { useAuth } from './useAuth';
-import { fetchBlogs, fetchBlogsByCategory, searchBlogs } from '../services/blogService';
-import type { Blog } from '../types/blog';
+import { fetchBlogById, fetchBlogs, fetchBlogsByCategory, fetchCommentsByBlogId, fetchCommentCountByBlogId, searchBlogs } from '../services/blogService';
+import type { Blog, BlogComment } from '../types/blog';
 
 /**
  * Hook to fetch all blogs
- * Requires authenticated user
+ * Public access - no authentication required
  */
 export const useBlogs = () => {
-
   return useQuery<Blog[]>({
     queryKey: ['blogs'],
     queryFn: fetchBlogs,
@@ -19,15 +17,13 @@ export const useBlogs = () => {
 
 /**
  * Hook to fetch blogs by category
- * Requires authenticated user
+ * Public access - no authentication required
  */
 export const useBlogsByCategory = (category: string | null) => {
-  const { isAuthenticated } = useAuth();
-
   return useQuery<Blog[]>({
     queryKey: ['blogs', 'category', category],
     queryFn: () => fetchBlogsByCategory(category || ''),
-    enabled: isAuthenticated && category !== null,
+    enabled: category !== null,
     staleTime: 5 * 60 * 1000,
     retry: 2,
   });
@@ -35,16 +31,45 @@ export const useBlogsByCategory = (category: string | null) => {
 
 /**
  * Hook to search blogs
- * Requires authenticated user
+ * Public access - no authentication required
  */
 export const useSearchBlogs = (query: string | null) => {
-  const { isAuthenticated } = useAuth();
-
   return useQuery<Blog[]>({
     queryKey: ['blogs', 'search', query],
     queryFn: () => searchBlogs(query || ''),
-    enabled: isAuthenticated && query !== null && query.length > 0,
+    enabled: query !== null && query.length > 0,
     staleTime: 5 * 60 * 1000,
     retry: 2,
   });
 };
+
+
+export const useBlog = (id: string | null) => {
+  return useQuery<Blog>({
+    queryKey: ['blog', id],
+    queryFn: () => fetchBlogById(id as string),
+    enabled: id !== null,
+    staleTime: 5 * 60 * 1000,
+    retry: 2,
+  });
+}
+
+export const useCommentsByBlogId = (blogId: string | null) => {
+  return useQuery<BlogComment[]>({
+    queryKey: ['comments', blogId],
+    queryFn: () => fetchCommentsByBlogId(blogId as string),
+    enabled: blogId !== null,
+    staleTime: 5 * 60 * 1000,
+    retry: 2,
+  });
+}
+
+export const useCommentCountByBlogId = (blogId: string | null) => {
+  return useQuery<number>({
+    queryKey: ['commentCount', blogId],
+    queryFn: () => fetchCommentCountByBlogId(blogId as string),
+    enabled: blogId !== null,
+    staleTime: 5 * 60 * 1000,
+    retry: 2,
+  });
+}

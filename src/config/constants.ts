@@ -12,6 +12,7 @@ export const APPWRITE_CONFIG = {
   conversationsCollectionId: 'conversations',
   messagesCollectionId: 'messages',
   usersCollectionId: 'users',
+  commentsCollectionId: 'comments',
 } as const;
 
 // Validate required environment variables

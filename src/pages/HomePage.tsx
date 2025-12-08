@@ -1,5 +1,5 @@
 import { Card } from "../components/ui/card";
-import { Avatar, AvatarFallback, AvatarImage } from "../components/ui/avatar";
+import { Avatar, AvatarImage } from "../components/ui/avatar";
 import { Badge } from "../components/ui/badge";
 import {
   PenSquare,
@@ -10,11 +10,13 @@ import {
   TrendingUp,
   ArrowRight,
 } from "lucide-react";
-import { posts } from "../lib/mock-data";
 import { Link } from "react-router";
 import { Button } from "../components/ui/button";
+import { useBlogs } from "@/hooks/useBlogs";
 
 export function LandingPage() {
+  const { data: posts = [], isPending, isError, error } = useBlogs();
+
   const featuredPosts = posts.slice(0, 3);
 
   return (
@@ -137,20 +139,24 @@ export function LandingPage() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
+            {
+              isPending && <p>Loading popular stories...</p>
+            }
+            {
+              isError && <p className="text-red-600">Error: {error.message}</p>
+            }
             {featuredPosts.map((post) => (
               <Card
-                key={post.id}
+                key={post.$id}
                 className="p-6 hover:shadow-lg transition-shadow"
               >
                 <div className="flex flex-wrap gap-2 mb-4">
-                  {post.tags.slice(0, 2).map((tag) => (
-                    <Badge key={tag} variant="secondary">
-                      {tag}
+                    <Badge key={post.$id} variant="secondary">
+                      {post.category}
                     </Badge>
-                  ))}
                 </div>
 
-                <Link to={`/blog/${post.id}`}>
+                <Link to={`/blog/${post.$id}`}>
                   <h3 className="text-gray-900 dark:text-gray-100 mb-3 hover:text-gray-700 dark:hover:text-gray-300">
                     {post.title}
                   </h3>
@@ -163,20 +169,19 @@ export function LandingPage() {
                 <div className="flex items-center gap-2 pt-4 border-t border-gray-200 dark:border-gray-800">
                   <Avatar className="w-8 h-8">
                     <AvatarImage
-                      src={post.authorAvatar}
-                      alt={post.authorName}
+                      src={"https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah"}
+                      alt={post.author}
                     />
-                    <AvatarFallback>{post.authorName[0]}</AvatarFallback>
                   </Avatar>
                   <div className="flex-1">
                     <p className="text-gray-900 dark:text-gray-100">
-                      {post.authorName}
+                      {post.author}
                     </p>
                   </div>
-                  {post.comments.length > 0 && (
+                  {post.commentCount && post.commentCount > 0 && (
                     <div className="flex items-center gap-1 text-gray-600 dark:text-gray-400">
                       <Heart className="w-4 h-4" />
-                      <span>{post.comments.length}</span>
+                      <span>{post.commentCount}</span>
                     </div>
                   )}
                 </div>

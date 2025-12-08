@@ -1,24 +1,43 @@
 import { PostCard } from '@/components/PostCard';
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Search, Loader2 } from 'lucide-react';
 import { useBlogs } from '@/hooks/useBlogs';
 import { Alert, AlertDescription } from '@/components/ui/alert';
+import { fetchCommentCountByBlogId } from '@/services/blogService';
+import type { Blog } from '@/types/blog';
 
 export function BlogsPage() {
   const [selectedTag, setSelectedTag] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const { data: blogs = [], isPending, isError, error } = useBlogs();
+  const [blogsWithCounts, setBlogsWithCounts] = useState<Blog[]>([]);
+
+  // Fetch comment counts for all blogs
+  useEffect(() => {
+    const fetchCommentCounts = async () => {
+      if (blogs.length > 0) {
+        const blogsWithCommentCounts = await Promise.all(
+          blogs.map(async (blog) => {
+            const count = await fetchCommentCountByBlogId(blog.$id);
+            return { ...blog, commentCount: count };
+          })
+        );
+        setBlogsWithCounts(blogsWithCommentCounts);
+      }
+    };
+    fetchCommentCounts();
+  }, [blogs]);
 
   const allTags = useMemo(() => {
     const tags = new Set<string>();
-    blogs.forEach(blog => tags.add(blog.category));
+    blogsWithCounts.forEach(blog => tags.add(blog.category));
     return ['All', ...Array.from(tags)];
-  }, [blogs]);
+  }, [blogsWithCounts]);
 
   const filteredPosts = useMemo(() => {
-    return blogs.filter((blog) => {
+    return blogsWithCounts.filter((blog) => {
       const matchesTag = selectedTag === 'All' || blog.category === selectedTag;
       const matchesSearch =
         blog.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -26,7 +45,7 @@ export function BlogsPage() {
         blog.author.toLowerCase().includes(searchQuery.toLowerCase());
       return matchesTag && matchesSearch;
     });
-  }, [blogs, selectedTag, searchQuery]);
+  }, [blogsWithCounts, selectedTag, searchQuery]);
 
   if (isPending) {
     return (
@@ -94,7 +113,7 @@ export function BlogsPage() {
       ) : (
         <div className="space-y-6">
           {filteredPosts.map((post) => (
-            <PostCard key={post.$id} post={post} />
+            <PostCard key={post.$id} post={post} commentCount={post.commentCount} />
           ))}
         </div>
       )}

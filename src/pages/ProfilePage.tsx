@@ -4,11 +4,32 @@ import { Mail } from "lucide-react";
 import { PostCard } from "@/components/PostCard";
 import { useAuthStore } from "@/store/authStore";
 import { useUserBlogs } from "@/hooks/useUserBlogs";
+import { useEffect, useState } from "react";
+import { fetchCommentCountByBlogId } from "@/services/blogService";
+import type { Blog } from "@/types/blog";
 
 export function ProfilePage() {
   const { user } = useAuthStore();
   const { data: userBlogs = [], isPending, isError } = useUserBlogs(user?.id);
+  const [blogsWithCounts, setBlogsWithCounts] = useState<Blog[]>([]);
 
+  // Fetch comment counts for all blogs
+  useEffect(() => {
+    const fetchCommentCounts = async () => {
+      if (userBlogs.length > 0) {
+        const blogsWithCommentCounts = await Promise.all(
+          userBlogs.map(async (blog) => {
+            const count = await fetchCommentCountByBlogId(blog.$id);
+            return { ...blog, commentCount: count };
+          })
+        );
+        setBlogsWithCounts(blogsWithCommentCounts);
+      } else {
+        setBlogsWithCounts([]);
+      }
+    };
+    fetchCommentCounts();
+  }, [userBlogs]);
   if (!user) {
     return (
       <main className="max-w-4xl mx-auto px-4 py-8">
@@ -60,13 +81,13 @@ export function ProfilePage() {
           Posts by {user.name.split(" ")[0]}
         </h2>
         <p className="text-gray-600 dark:text-gray-400">
-          {userBlogs.length} published posts
+          {blogsWithCounts.length} published posts
         </p>
       </div>
 
       <div className="space-y-6">
-        {userBlogs.length > 0 ? (
-          userBlogs.map((post) => <PostCard key={post.$id} post={post} />)
+        {blogsWithCounts.length > 0 ? (
+          blogsWithCounts.map((post) => <PostCard key={post.$id} post={post} commentCount={post.commentCount} />)
         ) : (
           <Card className="p-8 text-center">
             <p className="text-gray-600 dark:text-gray-400">No posts yet</p>

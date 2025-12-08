@@ -2,14 +2,15 @@ import { Link } from "react-router";
 import { Card } from "./ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { Badge } from "./ui/badge";
-import { Calendar } from "lucide-react";
+import { Calendar, MessageCircle } from "lucide-react";
 import type { Blog } from "@/types/blog";
 
 interface PostCardProps {
   post: Blog;
+  commentCount?: number;
 }
 
-export function PostCard({ post }: PostCardProps) {
+export function PostCard({ post, commentCount = 0 }: PostCardProps) {
   const formattedDate = new Date(post.date).toLocaleDateString("en-US", {
     month: "long",
     day: "numeric",
@@ -50,18 +51,20 @@ export function PostCard({ post }: PostCardProps) {
               <span>{formattedDate}</span>
             </div>
 
-            {/* {post.comments.length > 0 && (
-          <>
-            <span className="text-gray-400 dark:text-gray-600">·</span>
-            <div className="flex items-center gap-1 text-gray-600 dark:text-gray-400">
-              <MessageCircle className="w-4 h-4" />
-              <span>{post.comments.length}</span>
-            </div>
-          </>
-        )} */}
+            {commentCount > 0 && (
+              <>
+                <span className="text-gray-400 dark:text-gray-600">·</span>
+                <div className="flex items-center gap-1 text-gray-600 dark:text-gray-400">
+                  <MessageCircle className="w-4 h-4" />
+                  <span>{commentCount}</span>
+                </div>
+              </>
+            )}
           </div>
 
-          <p className="text-gray-600 dark:text-gray-400 mb-4">{post.excerpt}</p>
+          <p className="text-gray-600 dark:text-gray-400 mb-4">
+            {post.excerpt}
+          </p>
 
           <div className="flex flex-wrap gap-2">
             <Badge key={post.category} variant="secondary">
