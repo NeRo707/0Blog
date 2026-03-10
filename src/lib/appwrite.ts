@@ -1,3 +1,4 @@
+'use server';
 import { Client, Databases, Account, Storage } from "appwrite";
 import { APPWRITE_CONFIG } from "../config/constants";
 
